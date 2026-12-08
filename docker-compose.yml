@@ -1,0 +1,34 @@
+
+# insert to psql terminal : docker compose exec postgres  psql -U postgres -d inventory_system
+
+services:
+  postgres:
+    container_name: wallet_postgres
+    image: postgres:latest 
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ewallet_system
+    ports:
+      - 5432:5432
+    volumes:
+      - type: volume
+        source: wallet-volume
+        target: "/var/lib/postgresql"
+        read_only: false
+  
+  redis:
+    container_name: wallet_redis
+    image: redis:latest  
+    ports:
+      - 6378:6379
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+
+volumes:
+  wallet-volume:
+    name: wallet-volume
+  redis-data:
+    driver: local
