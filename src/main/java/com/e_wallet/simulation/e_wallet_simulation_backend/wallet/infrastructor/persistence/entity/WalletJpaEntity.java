@@ -1,4 +1,4 @@
-package com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence;
+package com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence.entity;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -9,6 +9,8 @@ import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.shared.domain.
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -30,6 +32,7 @@ public class WalletJpaEntity {
     private BigDecimal balance;
 
     @Column(name = "wallet_status")
+    @Enumerated(value = EnumType.STRING)
     private WalletStatus walletStatus;
 
     @ManyToOne
@@ -38,5 +41,16 @@ public class WalletJpaEntity {
 
     @OneToMany(mappedBy = "destinationId", fetch = FetchType.LAZY)
     private List<TransactionJpaEntity> transactions;
+
+    public WalletJpaEntity(String id, BigDecimal balance, WalletStatus walletStatus, MemberJpaEntity walletOwner) {
+
+        this.id = id;
+        this.balance = balance;
+        this.walletStatus = walletStatus;
+        this.walletOwner = walletOwner;
+    }
+
+    public WalletJpaEntity() {
+    }
 
 }

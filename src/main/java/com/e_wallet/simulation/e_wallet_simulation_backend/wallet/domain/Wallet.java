@@ -15,11 +15,12 @@ public class Wallet {
     private Member walletOwner;
     private List<Transaction> transactions;
 
-    Wallet(String id, BigDecimal balance, WalletStatus walletStatus) {
+    public Wallet(String id, BigDecimal balance, WalletStatus walletStatus, Member walletOwner) {
 
         this.setId(id);
         this.setBalance(balance);
         this.setWalletStatus(walletStatus);
+        this.setWalletOwner(walletOwner);
     }
 
     public String getId() {
@@ -61,7 +62,7 @@ public class Wallet {
 
     public void setWalletOwner(Member walletOwner) {
 
-        if (walletOwner == null) {
+        if (walletOwner == null || walletOwner.getId().isBlank()) {
             throw new IllegalArgumentException("wallet owner cant be null in wallet");
         }
 
