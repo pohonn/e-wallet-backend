@@ -1,6 +1,7 @@
 package com.e_wallet.simulation.e_wallet_simulation_backend.ledger.infrastructor.persistence.entity;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import com.e_wallet.simulation.e_wallet_simulation_backend.ledger.shared.domain.TypeLedger;
 import com.e_wallet.simulation.e_wallet_simulation_backend.transaction.infrastructor.persistence.entity.TransactionJpaEntity;
@@ -36,8 +37,24 @@ public class LedgerJpaEntity {
     @Enumerated(value = EnumType.STRING)
     private TypeLedger typeLedger;
 
+    private LocalDate date;
+
     @ManyToOne
     @JoinColumn(referencedColumnName = "transaction_no", name = "transaction")
     private TransactionJpaEntity transaction;
+
+    public LedgerJpaEntity(String id, BigDecimal amount, BigDecimal balanceBefore, BigDecimal balanceAfter,
+            TypeLedger typeLedger, LocalDate date, TransactionJpaEntity transaction) {
+        this.id = id;
+        this.amount = amount;
+        this.balanceBefore = balanceBefore;
+        this.balanceAfter = balanceAfter;
+        this.typeLedger = typeLedger;
+        this.transaction = transaction;
+        this.date = date;
+    }
+
+    public LedgerJpaEntity() {
+    }
 
 }

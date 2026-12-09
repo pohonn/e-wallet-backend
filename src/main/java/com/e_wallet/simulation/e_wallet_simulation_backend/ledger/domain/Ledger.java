@@ -1,6 +1,7 @@
 package com.e_wallet.simulation.e_wallet_simulation_backend.ledger.domain;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import com.e_wallet.simulation.e_wallet_simulation_backend.ledger.shared.domain.TypeLedger;
 import com.e_wallet.simulation.e_wallet_simulation_backend.transaction.domain.Transaction;
@@ -12,16 +13,19 @@ public class Ledger {
     private BigDecimal balanceBefore;
     private BigDecimal balanceAfter;
     private TypeLedger typeLedger;
+    private LocalDate date;
     private Transaction transaction;
 
     public Ledger(String id, BigDecimal amount, BigDecimal balanceBefore, BigDecimal balanceAfter,
-            TypeLedger typeLedger) {
+            TypeLedger typeLedger, LocalDate date, Transaction transaction) {
 
         this.setId(id);
         this.setAmount(amount);
         this.setBalanceBefore(balanceBefore);
         this.setBalanceAfter(balanceAfter);
         this.setTypeLedger(typeLedger);
+        this.setTransaction(transaction);
+        this.setDate(date);
     }
 
     public String getId() {
@@ -84,10 +88,21 @@ public class Ledger {
     }
 
     public void setTransaction(Transaction transaction) {
-        if (transaction == null) {
+        if (transaction == null || transaction.getTransactionNo().isBlank()) {
             throw new IllegalArgumentException("transaaction cant be null in ledger");
         }
         this.transaction = transaction;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        if (date.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("date have passed cant be setting in transaction");
+        }
+        this.date = date;
     }
 
 }
