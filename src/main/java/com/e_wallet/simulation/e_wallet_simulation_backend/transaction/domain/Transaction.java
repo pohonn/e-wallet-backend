@@ -4,9 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-import org.springframework.transaction.TransactionStatus;
-
 import com.e_wallet.simulation.e_wallet_simulation_backend.ledger.domain.Ledger;
+import com.e_wallet.simulation.e_wallet_simulation_backend.transaction.shared.domain.TransactionStatus;
 import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.domain.Wallet;
 
 public class Transaction {
@@ -57,7 +56,7 @@ public class Transaction {
     }
 
     public void setDestinationId(Wallet destinationId) {
-        if (destinationId == null) {
+        if (destinationId == null || destinationId.getId().isBlank()) {
             throw new IllegalArgumentException("destination id cant be null in transaction");
         }
         this.destinationId = destinationId;
@@ -68,7 +67,7 @@ public class Transaction {
     }
 
     public void setSourceId(Wallet sourceId) {
-        if (sourceId == null) {
+        if (sourceId == null || sourceId.getId().isBlank()) {
             throw new IllegalArgumentException("source id cant be null in transaction");
         }
         this.sourceId = sourceId;

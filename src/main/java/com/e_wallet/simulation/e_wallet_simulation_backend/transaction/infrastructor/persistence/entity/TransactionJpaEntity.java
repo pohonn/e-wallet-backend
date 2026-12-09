@@ -6,7 +6,7 @@ import java.util.List;
 
 import com.e_wallet.simulation.e_wallet_simulation_backend.ledger.infrastructor.persistence.entity.LedgerJpaEntity;
 import com.e_wallet.simulation.e_wallet_simulation_backend.transaction.shared.domain.TransactionStatus;
-import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence.WalletJpaEntity;
+import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence.entity.WalletJpaEntity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -47,4 +47,17 @@ public class TransactionJpaEntity {
 
     @OneToMany(mappedBy = "transaction")
     private List<LedgerJpaEntity> ledgers;
+
+    public TransactionJpaEntity(String transactionNo, BigDecimal amount, WalletJpaEntity destinationId,
+            WalletJpaEntity sourceId, LocalDate date, TransactionStatus transactionStatus) {
+        this.transactionNo = transactionNo;
+        this.amount = amount;
+        this.destinationId = destinationId;
+        this.sourceId = sourceId;
+        this.date = date;
+        this.transactionStatus = transactionStatus;
+    }
+
+    public TransactionJpaEntity() {
+    }
 }
