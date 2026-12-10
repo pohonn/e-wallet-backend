@@ -2,7 +2,7 @@ package com.e_wallet.simulation.e_wallet_simulation_backend.member.infrastructor
 
 import java.util.List;
 
-import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence.WalletJpaEntity;
+import com.e_wallet.simulation.e_wallet_simulation_backend.wallet.infrastructor.persistence.entity.WalletJpaEntity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
