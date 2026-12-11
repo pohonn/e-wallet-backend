@@ -78,7 +78,7 @@ public class Transaction {
     }
 
     public void setDate(LocalDate date) {
-        if (date.isBefore(LocalDate.now())) {
+        if (date.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("date have passed cant be setting in transaction");
         }
         this.date = date;
