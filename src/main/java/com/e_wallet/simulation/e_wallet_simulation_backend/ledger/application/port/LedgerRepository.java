@@ -13,7 +13,7 @@ public interface LedgerRepository {
 
     Page<Ledger> findAllByMonthAndYear(int month);
 
-    Page<Ledger> findAllTypeLedger(TypeLedger typeLedger);
+    Page<Ledger> findAllTypeLedgerByWalletId(TypeLedger typeLedge, String WalletId);
 
     Ledger findByLedgerId(String id);
 

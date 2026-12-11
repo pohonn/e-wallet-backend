@@ -59,10 +59,11 @@ public class LedgerRepositoryAdaptor implements LedgerRepository {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<Ledger> findAllTypeLedger(TypeLedger typeLedger) {
+    public Page<Ledger> findAllTypeLedgerByWalletId(TypeLedger typeLedger, String walletId) {
 
         PageRequest page = PageRequest.of(PAGE_NUMBER, PAGE_SIZE);
-        Page<Ledger> ledgersbyType = ledgerJpa.findAllByTypeLedger(typeLedger, page).map(ledgerMapper::toDomain);
+        Page<Ledger> ledgersbyType = ledgerJpa.findAllByTypeLedger(typeLedger, walletId, page)
+                .map(ledgerMapper::toDomain);
 
         return ledgersbyType;
     }

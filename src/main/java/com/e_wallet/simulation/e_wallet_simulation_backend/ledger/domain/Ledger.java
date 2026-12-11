@@ -99,8 +99,8 @@ public class Ledger {
     }
 
     public void setDate(LocalDate date) {
-        if (date.isBefore(LocalDate.now())) {
-            throw new IllegalArgumentException("date have passed cant be setting in transaction");
+        if (date.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("date have passed cant be setting in ledger");
         }
         this.date = date;
     }

@@ -19,6 +19,6 @@ public interface LedgerJpaRepository extends JpaRepository<LedgerJpaEntity, Stri
     @Query("SELECT l FROM LedgerJpaEntity l WHERE l.transaction.sourceId.id = :id")
     Page<LedgerJpaEntity> findAllByWalletOwner(@Param("id") String walletId, Pageable pageable);
 
-    @Query("SELECT l FROM LedgerJpaEntity l WHERE l.typeLedger = :type")
-    Page<LedgerJpaEntity> findAllByTypeLedger(TypeLedger type, Pageable pageable);
+    @Query("SELECT l FROM LedgerJpaEntity l WHERE l.typeLedger = :type AND l.transaction.sourceId.id = :id")
+    Page<LedgerJpaEntity> findAllByTypeLedger(TypeLedger type, String id, Pageable pageable);
 }

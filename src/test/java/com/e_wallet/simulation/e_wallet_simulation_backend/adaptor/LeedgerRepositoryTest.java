@@ -93,13 +93,19 @@ public class LeedgerRepositoryTest {
 
     @Test
     void testFindByTypeLedgerSuccess() {
-        Page<Ledger> allTypeLedger = ledgerAdaptor.findAllTypeLedger(TypeLedger.OUT);
+        Page<Ledger> allTypeLedger = ledgerAdaptor.findAllTypeLedgerByWalletId(TypeLedger.OUT, "W02");
         Assertions.assertEquals(1, allTypeLedger.getTotalElements());
     }
 
     @Test
     void testFindByTypeLedgereEmpty() {
-        Page<Ledger> allTypeLedger = ledgerAdaptor.findAllTypeLedger(TypeLedger.IN);
+        Page<Ledger> allTypeLedger = ledgerAdaptor.findAllTypeLedgerByWalletId(TypeLedger.IN, "W02");
+        Assertions.assertEquals(0, allTypeLedger.getTotalElements());
+    }
+
+    @Test
+    void testFindByTypeLedgereIdWalletNotFound() {
+        Page<Ledger> allTypeLedger = ledgerAdaptor.findAllTypeLedgerByWalletId(TypeLedger.IN, "W12");
         Assertions.assertEquals(0, allTypeLedger.getTotalElements());
     }
 
