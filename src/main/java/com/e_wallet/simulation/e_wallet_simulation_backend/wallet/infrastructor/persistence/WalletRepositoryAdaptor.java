@@ -93,7 +93,7 @@ public class WalletRepositoryAdaptor implements WalletRepository {
 
                 Predicate id = criteriaBuilder.equal(root.get("id"), keyword);
                 Predicate username = criteriaBuilder.like(root.get("walletOwner")
-                        .get("id"), "%" + keyword + "%");
+                        .get("username"), "%" + keyword + "%");
 
                 return criteriaBuilder.or(id, username);
             }
